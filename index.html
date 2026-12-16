@@ -799,6 +799,6 @@ class Component extends DCLogic {
 }
 
 </script>
-<script>window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: false } });</script>
+<script>(function(){var seen=false;try{seen=sessionStorage.getItem('ms_seen')==='1';sessionStorage.setItem('ms_seen','1')}catch(e){}window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: !seen } });})();</script>
 </body>
 </html>
