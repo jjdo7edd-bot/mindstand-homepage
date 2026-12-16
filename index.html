@@ -650,7 +650,7 @@ class Component extends DCLogic {
       if (this.props.loop) this.introTimer = setTimeout(() => this.setState({ intro: true, introGo: false, view: 'about' }), 2500);
     }, ({ bloom: 8100, door: 7600, cross: 6500, curtain: 6800 })[this.props.trans || 'cross'] || ((this.props.layout || 'b') === 'b' ? 7600 : 6800));
   }
-  componentDidMount() { if (this.introDefault()) this.armIntro(); this.loadSheet(); }
+  componentDidMount() { if (this.props.restore) { try { const v = JSON.parse(sessionStorage.getItem('ms_view') || 'null'); if (v && v.view) this.setState({ view: v.view, id: v.id, filter: v.filter }); const y = +sessionStorage.getItem('ms_y') || 0; if (y) setTimeout(() => window.scrollTo(0, y), 400); } catch (e) {} } if (this.introDefault()) this.armIntro(); this.loadSheet(); }
   loadSheet() {
     const base = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQGsAtI0vdgb4fYUZvogmaOlMkn79LvX3zm6G7lML9plnqYhLtfPCs5zoSWZtsjTsXxkXvdRfqYgbze/pub';
     const get = (gid) => fetch(base + '?gid=' + gid + '&single=true&output=csv&t=' + Date.now()).then(r => r.ok ? r.text() : '').then(parseCSV).catch(() => []);
@@ -663,7 +663,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this.introTimer); }
   componentDidUpdate(pp, ps) {
     const s = this.state || {};
-    if (ps && (ps.view !== s.view || ps.id !== s.id)) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (ps && (ps.view !== s.view || ps.id !== s.id)) { try { window.scrollTo(0, 0); } catch (e) {} } try { sessionStorage.setItem('ms_view', JSON.stringify({ view: s.view, id: s.id, filter: s.filter })); } catch (e) {}
   }
   renderVals() {
     const items = this.data();
@@ -799,6 +799,6 @@ class Component extends DCLogic {
 }
 
 </script>
-<script>(function(){var seen=false;try{seen=sessionStorage.getItem('ms_seen')==='1';sessionStorage.setItem('ms_seen','1')}catch(e){}window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: !seen } });})();</script>
+<script>(function(){var seen=false;try{seen=sessionStorage.getItem('ms_seen')==='1';sessionStorage.setItem('ms_seen','1');if(seen&&'scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem('ms_y',String(scrollY))}catch(e){}})}catch(e){}window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: !seen, restore: seen } });})();</script>
 </body>
 </html>
