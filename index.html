@@ -720,7 +720,7 @@ class Component extends DCLogic {
       toggle: () => this.setState({ nOpen: st.nOpen === x.id ? null : x.id }),
       del: () => this.setState({ nList: nAll.filter(y => y.id !== x.id) }) }));
     const navDefs = [['ABOUT', 'about'], ['THERAPY', 'home', 'area'], ['GUIDE', 'guide'], ['NOTICE', 'notice'], ['TalkTalk', 'talk']];
-    const navs = navDefs.map(([label, v, f]) => ({ label, go: go(v, f), color: view === v ? '#1b1b1b' : '#6b6b6b', cls: v === 'talk' ? 'nv-talk' : '', isTalk: v === 'talk' }));
+    const navs = navDefs.map(([label, v, f]) => ({ label, go: go(v, f), color: (view === 'item' ? 'home' : view === 'contact' ? 'guide' : view) === v ? '#E5A91A' : '#6b6b6b', cls: v === 'talk' ? 'nv-talk' : '', isTalk: v === 'talk' }));
     const filters = [['area', '상담분야'], ['program', '상담프로그램'], ['test', '심리검사']].map(([k, label]) => ({
       label, pick: () => this.setState({ filter: k }), sel: filter === k ? 'true' : 'false', bg: filter === k ? '#F2BC3A' : '#fff', fg: filter === k ? '#fff' : '#1b1b1b'
     }));
