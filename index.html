@@ -799,6 +799,6 @@ class Component extends DCLogic {
 }
 
 </script>
-<script>(function(){var seen=false;try{seen=sessionStorage.getItem('ms_seen')==='1';sessionStorage.setItem('ms_seen','1');if(seen&&'scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem('ms_y',String(scrollY))}catch(e){}})}catch(e){}window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: !seen, restore: seen } });})();</script>
+<script>(function(){var seen=false;try{var ne=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],nt=ne?ne.type:({1:'reload',2:'back_forward'})[(performance.navigation||{}).type];seen=nt==='reload'||nt==='back_forward';if(seen&&'scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem('ms_y',String(scrollY))}catch(e){}})}catch(e){}window.mountDesign({ template: 'dc-tpl', root: 'app', component: Component, props: { intro: !seen, restore: seen } });})();</script>
 </body>
 </html>
