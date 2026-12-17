@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200&family=Gowun+Batang:wght@400&display=swap">
 <style>
-@media(max-width:700px){.ivs{width:min(85.06%,594px)!important}.ms-hero{aspect-ratio:auto!important;min-height:460px;margin-bottom:72px!important}.ms-hero h1{font-size:21px!important;line-height:1.5!important}.ms-hero p{font-size:11.5px!important}.ms-hero img{object-position:93% 50%!important}.ms-hero .spk{display:none}}
+@media(max-width:700px){.ttsub{display:block;margin:8px 0 0 !important}.ivs{width:min(85.06%,594px)!important}.ms-hero{aspect-ratio:auto!important;min-height:460px;margin-bottom:72px!important}.ms-hero h1{font-size:21px!important;line-height:1.5!important}.ms-hero p{font-size:11.5px!important}.ms-hero img{object-position:93% 50%!important}.ms-hero .spk{display:none}}
 .spk{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;filter:drop-shadow(0 0 3px rgba(255,240,190,.9));animation:glint 5.2s linear 1s infinite}
 @keyframes glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.15,.4)}4%{opacity:1;transform:translate(-50%,-50%) scale(1.06,1.02)}9%{opacity:1;transform:translate(-50%,-50%) scale(1,1)}25%{opacity:.7;transform:translate(-50%,-50%) scale(.95,.97)}45%{opacity:.32;transform:translate(-50%,-50%) scale(.88,.92)}62%{opacity:.08;transform:translate(-50%,-50%) scale(.82,.88)}70%,100%{opacity:0;transform:translate(-50%,-50%) scale(.8,.86)}}
 @media(prefers-reduced-motion:reduce){.spk{animation:none;opacity:.8}}
@@ -450,7 +450,7 @@ button{font-family:inherit;cursor:pointer}
 <template data-k="if" value="{{isTalk}}" hint-placeholder-val="{{ false }}">
 <section class="wrap" style="max-width:1360px;margin:0 auto;padding:72px 40px 96px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 52px">
-<div><p lang="en" style="margin:0 0 6px;font-size:12px;color:#6b6b6b">TalkTalk</p><h1 style="margin:0;font-family:KakaoBig,sans-serif;font-weight:700;font-size:20px;line-height:1.3;color:#E5A91A">고민상담 게시판<span style="margin-left:14px;font-family:KakaoBig,sans-serif;font-weight:400;font-size:13.5px;color:#4d4d4d">혼자 담아두기 어려운 마음, 이곳에 편하게 남겨 주세요.</span></h1></div>
+<div><p lang="en" style="margin:0 0 6px;font-size:12px;color:#6b6b6b">TalkTalk</p><h1 style="margin:0;font-family:KakaoBig,sans-serif;font-weight:700;font-size:20px;line-height:1.3;color:#E5A91A">고민상담 게시판<span class="ttsub" style="margin-left:14px;font-family:KakaoBig,sans-serif;font-weight:400;font-size:13.5px;color:#4d4d4d">혼자 담아두기 어려운 마음, 이곳에 편하게 남겨 주세요.</span></h1></div>
 </div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;margin:0 0 36px;font-size:13px;font-weight:300;line-height:1.9;color:#4d4d4d">
 <div style="flex:1 1 420px;min-width:0">
