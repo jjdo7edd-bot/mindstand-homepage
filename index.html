@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200&family=Gowun+Batang:wght@400&display=swap">
 <style>
-@media(max-width:700px){.ms-hero{aspect-ratio:auto!important;min-height:460px;margin-bottom:72px!important}.ms-hero h1{font-size:21px!important;line-height:1.5!important}.ms-hero p{font-size:11.5px!important}.ms-hero img{object-position:93% 50%!important}.ms-hero .spk{display:none}}
+@media(max-width:700px){.ivs{width:min(59.07%,594px)!important}.ms-hero{aspect-ratio:auto!important;min-height:460px;margin-bottom:72px!important}.ms-hero h1{font-size:21px!important;line-height:1.5!important}.ms-hero p{font-size:11.5px!important}.ms-hero img{object-position:93% 50%!important}.ms-hero .spk{display:none}}
 .spk{position:absolute;width:200px;height:200px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;filter:drop-shadow(0 0 3px rgba(255,240,190,.9));animation:glint 5.2s linear 1s infinite}
 @keyframes glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.15,.4)}4%{opacity:1;transform:translate(-50%,-50%) scale(1.06,1.02)}9%{opacity:1;transform:translate(-50%,-50%) scale(1,1)}25%{opacity:.7;transform:translate(-50%,-50%) scale(.95,.97)}45%{opacity:.32;transform:translate(-50%,-50%) scale(.88,.92)}62%{opacity:.08;transform:translate(-50%,-50%) scale(.82,.88)}70%,100%{opacity:0;transform:translate(-50%,-50%) scale(.8,.86)}}
 @media(prefers-reduced-motion:reduce){.spk{animation:none;opacity:.8}}
@@ -84,7 +84,7 @@ button{font-family:inherit;cursor:pointer}
 <template data-k="if" value="{{showIntro}}" hint-placeholder-val="{{ false }}">
 <div class="iv {{goCls}}" role="dialog" aria-label="마인드스탠드 오프닝" style="position:fixed;inset:0;z-index:100;background:#fff">
 <button class="dbtn" onClick="{{openDoor}}" aria-label="문을 눌러 열기" style="width:100%;height:min(100vh,900px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden;background:none;border:0;padding:0;margin:0;cursor:pointer;font-family:inherit;color:#1b1b1b">
-<svg viewBox="265 150 1000 500" preserveAspectRatio="xMidYMid meet" style="width:min(53.7%,594px);height:auto;max-height:42.3%;overflow:visible" aria-hidden="true">
+<svg class="ivs" viewBox="265 150 1000 500" preserveAspectRatio="xMidYMid meet" style="width:min(53.7%,594px);height:auto;max-height:42.3%;overflow:visible" aria-hidden="true">
 <defs>
 <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="2" result="t"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
 <filter id="wc" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="t"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" result="p"></feTurbulence><feColorMatrix in="p" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 1.35" result="pm"></feColorMatrix><feComposite in="d" in2="pm" operator="in"></feComposite></filter>
