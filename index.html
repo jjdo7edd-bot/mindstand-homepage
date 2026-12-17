@@ -639,7 +639,7 @@ class Component extends DCLogic {
     clearTimeout(this.introTimer);
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduce && !this.props.loop) { this.setState({ intro: false }); }
+    if (false && reduce && !this.props.loop) { this.setState({ intro: false }); }
   }
   openIntro() {
     if ((this.state || {}).introGo) return;
